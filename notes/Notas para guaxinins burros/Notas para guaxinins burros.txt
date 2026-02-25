@@ -1,0 +1,54 @@
+COLUNA SE REFERE A POSIÇÃO HORIZONTAL, É O NUMERO DA COLA, LOGO PROPRIEDADE DE LINHA
+
+LINHA É A POSIÇÃO VERTICAL, É O NUMERO DA LINHA, LOGO PROPRIEDADE DE COLUNA
+
+ACTIVE WORLD TRUE = CLARO
+ACTIVE WORLD FALSE  = ESCURO
+
+player passa, caixa não? ou talvez caixa derrube a ponte?
+-"Switch", Portões baixam ao entrar no tile. se entrar denovo, eles sobem
+-"Botão", portões invertem enquanto pressionado?
+-"One Way", Só pode passa na direção V ou H? (Provavelmente o mais desnecessário sem a próxima feature)
+-"Inverter", Faz o movimento do player inverter. Tornando Claro L, Escuro C. Pode re-inverter para o normal
+-"Inimigo", a cada movimento seu ele se meche, encostou, game over? ele se meche em linhas apenas, sem curvas. Limitar movimento com caixas? Ele aperta botões e switches? Pode derrubar frágeis?
+-"Cloner", cria uma instancia da entidade no outro mundo, na mesma posição caso ela não exista. ou teleporter, prar enviar item para a outra dimensão?
+-"Portão", se inativo, =floor, se ativo =muro
+
+ORDEM DE APLICAÇÃO.
+
+1. Portão
+2. Switch
+3. Botão
+4. Ponte
+5. Inverter
+6. One Way
+7. Cloner/Teleporter
+8. Inimigo
+9. Esteira? vai quebrar o inimigo e os turnos. a menos que te empurre em 1 turno. teleporter então?
+10. MAPA?
+11. UNDO & REDO
+12. CONFIGURAR RESTART
+
+**Configurar icone, nome, tela de créditos, informações do projeto.
+
+-UNDO & REDO. POR FAVOR
+-RESTART DA ROOM - COM UM TIMER!!! APRENDA COM SEUS ERROS, SEJA MAIS COMO O BATMAN
+
+*Se caixa no lago -> tampa nas duas dimensões.
+
+ADICIONA AS COISAS MAIS SIMPLES:
+O RESTO A GENTE VÊ DEPOIS
+
+MECÂNICAS ADICIONADAS:
+
+-Movimento
+-Caixas (Sincronizadas em ambas dimensões)
+-Caixas (Divergentes em cada dimensão)
+-Caixas (Unidimensionais)
+-Muro	= Não move pra esse tile
+-Void	= Não existe esse tile
+-Flag	= Próxima Room
+-Orb	= Só pode ser empurrado do outro mundo
+-Buraco	= Player não passa, resto morre/desaparece
+-Lago	= Só passa se uma caixa cobrir ele
+-Frágil	= Quebra após X entidades passarem nele
