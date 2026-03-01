@@ -1,0 +1,12 @@
+{
+  "$GMShader":"",
+  "%Name":"shd_ambient_light",
+  "name":"shd_ambient_light",
+  "parent":{
+    "name":"Nonejam12",
+    "path":"Nonejam12.yyp",
+  },
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

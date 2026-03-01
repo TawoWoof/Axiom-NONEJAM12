@@ -114,7 +114,16 @@ function entity_creator(_inst, _pair, _entity_type, _solid, _pusher, _pushable, 
 		pusher: _pusher,
         pushable: _pushable,
 		weight: _weight,
-		locked_in_active_world: _active_lock 
+		locked_in_active_world: _active_lock, 
+		
+		//ANIMAÇÃO
+		x_vis: 0,
+		y_vis: 0,
+		z_vis: 0,
+		z_speed: 0,
+		is_falling: false,
+		fall_timer: 0,
+		face_dir: 0
     };
 		
 	place_entity(_entity, _inst)
@@ -143,7 +152,27 @@ function place_entity(_entity, _inst)
 	_entity.position[_inst.world_id] =
     {
         col: _col,
-        line: _line
+        line: _line,
     };
 	_entity.exists_in_world[_inst.world_id] = true;
+	
+	var _other_world = obj_world.active_world == WORLD.CLARO ? WORLD.ESCURO : WORLD.CLARO;
+	
+	if (_entity.exists_in_world[_other_world])
+	{
+		var _pos = _entity.position[_other_world]
+		
+		_entity.x_vis = ((1 - _pos.col) * global.grid) + (global.grid * (global.room_columns-1.5));
+	
+		_entity.y_vis = (_pos.line * global.grid) + global.grid / 2;
+	}
+	
+	if (_entity.exists_in_world[obj_world.active_world])
+	{
+		var _pos = _entity.position[obj_world.active_world]
+		
+		_entity.x_vis = ((1 - _pos.col) * global.grid) + (global.grid * (global.room_columns-1.5));
+	
+		_entity.y_vis = (_pos.line * global.grid) + global.grid / 2;
+	}
 }

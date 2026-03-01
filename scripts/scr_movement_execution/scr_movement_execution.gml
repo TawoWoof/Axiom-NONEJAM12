@@ -20,7 +20,10 @@ function execute_move(_entity, _delta, _world)
 	apply_move_plan(_plan);
 	
 	//Lida com casos a parte
-    sync_special_entities(_entity);
+    sync_special_entities(_entity, _world);
+	
+	//Atualiza os Always
+	handle_always()
 }
 
 ///Contrói um plano de movimento, considerando cascata de movimentação
@@ -93,7 +96,6 @@ function build_move_plan(_entity, _delta, _world, _axis, _plan, _visited, _depth
             axis: _axis
         });
     }
-
     // MOVIMENTO NO MUNDO SECUNDÁRIO
 
 	//Pego a informação do mundo inativo
@@ -189,25 +191,29 @@ function apply_move_plan(_plan)
         else
            { _pos.line += _step.delta; }
 		   
+		  
+		 
 		 //Cuida de tile_exit
 		 handle_exit(_e, _w, _old_col, _old_line)
 		 
 		 //Cuida de tile_enter
 		 handle_enter(_e, _w, _pos.col, _pos.line)
+		 
+		
     }
-	
-	handle_always()
 }
 
 ///Sincroniza entidades especiais
 ///@arg {Struct} _entity Entidade a ser movida
-function sync_special_entities(_entity)
+function sync_special_entities(_entity, _world)
 {
 	//Se for um player
     if (_entity.type == ENTITY.PLAYER)
     {
 		//Pega posição no mundo principal
-        var _pos = _entity.position[active_world];
+        var _pos = _entity.position[_world];
+		
+		
 		
 		//Torna a posição absoluta
         _entity.position[WORLD.CLARO].col = _pos.col;

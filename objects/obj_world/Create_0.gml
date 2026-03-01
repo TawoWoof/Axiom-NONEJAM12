@@ -1,5 +1,4 @@
 #region VARIÁVEIS DE JOGO
-
 //Mundo Ativo
 active_world = WORLD.CLARO;
 
@@ -23,6 +22,7 @@ lake_id = [];
 //Portões
 gate_pos = marker_array();
 gate_state = [];
+gate_last_state = [];
 gate_id = [];
 gate_mode = []
 logic_inputs = []
@@ -37,6 +37,7 @@ switch_group = [];
 //Button
 button_pos = marker_array();
 button_state = [];
+button_last_state = [];
 button_id = [];
 
 #endregion
@@ -45,4 +46,11 @@ button_id = [];
 
 load_world_from_tilemap("Tiles")
 
+rebuild = false
+
 #endregion
+
+reset = false;
+restart_reset = 30;
+reset_timer = 0;
+reset_finished = 60;

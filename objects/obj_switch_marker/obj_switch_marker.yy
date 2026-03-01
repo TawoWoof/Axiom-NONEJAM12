@@ -33,12 +33,15 @@
         "LOGIC.AND",
         "LOGIC.OR",
         "LOGIC.XOR",
-      ],"multiselect":false,"name":"logic_mode","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"undefined","varType":6,},
+      ],"multiselect":false,"name":"logic_mode","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"LOGIC.AND","varType":6,},
   ],
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"spr_switch",
+    "path":"sprites/spr_switch/spr_switch.yy",
+  },
   "spriteMaskId":null,
   "visible":true,
 }

@@ -14,8 +14,7 @@ function check_win(_next_room, _world)
 	if (_e != undefined && _e.type == ENTITY.FLAG)
 	{
 		//Ganha no tigrinho
-		show_message("WIN")
-		room_goto(_next_room)
+		room_goto(obj_world.next_room)
 	}
 }
 

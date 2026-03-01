@@ -29,8 +29,11 @@ function tile_blocks_movement(_col, _line, _world, _entity)
 	{
 		case TILE.VOID:
 		case TILE.WALL:
-			return true;
-			
+			if(!global.menu)
+			{
+				return true;
+			}
+		break;
 		case TILE.GATE:
 		//pega o ID e verifica se está fechado
 			var _id = obj_world.gate_pos[_world][_col][_line];
@@ -78,7 +81,7 @@ function can_push(_pusher, _target)
 ///@arg {Real} _depth Ignora recursão infinita
 function can_move(_entity, _delta, _world, _axis = _world, _depth = 0)
 {
-	if (_depth > 16){ return false; }
+	if (_depth > 16){ return false;}
 	
 	//Se a entidade está trancada na dimensão atual, não move
 	if (_entity.locked_in_active_world && _world == active_world){ return false }

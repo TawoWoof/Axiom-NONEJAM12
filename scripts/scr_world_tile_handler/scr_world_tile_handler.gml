@@ -6,7 +6,7 @@
 ///@arg {Array}				_id_array		Array de ID. Localização na room -> ID
 ///@arg {Array}				_mode_id		Array de Logica.  AND / OR / XOR / undefined
 ///@arg {Array}				_group_array	Array de Grupo. ID -> ID(instancia, GROUP)
-function tile_from_marker(_marker, _tile_type, _position_array, _state_array, _id_array, _mode_id = undefined, _group_array = undefined)
+function tile_from_marker(_marker, _tile_type, _position_array, _state_array, _id_array, _mode_id = undefined, _group_array = undefined, _last_state = undefined)
 {
 	//Com o OBJETO marcador
 	with(_marker)
@@ -43,6 +43,11 @@ function tile_from_marker(_marker, _tile_type, _position_array, _state_array, _i
 			_id_array[link_id] = []
 		}
 		
+		if(!is_array(_id_array[link_id]))
+		{
+			_id_array[link_id] = []
+		}
+		
 		array_push(_id_array[link_id], [_w, _c, _l]);
 		
 		if(!is_undefined(_group_array))
@@ -66,6 +71,14 @@ function tile_from_marker(_marker, _tile_type, _position_array, _state_array, _i
 			}
 		}
 		
+		if(!is_undefined(_last_state))
+		{
+			if(array_length(_last_state) <= link_id)
+			{
+				_last_state[link_id] = false;
+			}
+		}
+		
 		//Exclui a instância
 	    instance_destroy();
 	}
@@ -78,13 +91,13 @@ function load_special_tiles()
 	tile_from_marker(obj_fragile_marker, TILE.FRAGILE, obj_world.fragile_pos, obj_world.fragile_state, obj_world.fragile_id)
 	
 	//Gate
-	tile_from_marker(obj_gate_marker, TILE.GATE, obj_world.gate_pos, obj_world.gate_state, obj_world.gate_id, obj_world.gate_mode)
+	tile_from_marker(obj_gate_marker, TILE.GATE, obj_world.gate_pos, obj_world.gate_state, obj_world.gate_id, obj_world.gate_mode, undefined, obj_world.gate_last_state)
 	
 	//Switch
 	tile_from_marker(obj_switch_marker, TILE.SWITCH, obj_world.switch_pos, obj_world.switch_state, obj_world.switch_id, obj_world.switch_mode, obj_world.switch_group)
 	
 	//Button
-	tile_from_marker(obj_button_marker, TILE.BUTTON, obj_world.button_pos, obj_world.button_state, obj_world.button_id)
+	tile_from_marker(obj_button_marker, TILE.BUTTON, obj_world.button_pos, obj_world.button_state, obj_world.button_id, undefined, undefined, obj_world.button_last_state)
 }
 
 
@@ -112,16 +125,17 @@ function handle_enter(_entity, _world, _col, _line)
 			_entity.position[_world] = undefined;
 		break;
 		case TILE.LAKE_EMPTY:
+			
+			if(_entity.type != ENTITY.BOX){ break; }
+			_entity.is_falling = true;
 			//Deleta entidade do mundo
-			_entity.exists_in_world[_world] = false;
-			_entity.position[_world] = undefined;
+			//_entity.exists_in_world[_world] = false;
+			//_entity.position[_world] = undefined;
 			
 			//Preenche o tile
-			obj_world.world[_world][_col][_line] = TILE.LAKE_FULL
-			
-			var _id = obj_world.lake_pos[_world][_col][_line]
-			
-			obj_world.lake_state[_id] = true;
+			//obj_world.world[_world][_col][_line] = TILE.LAKE_FULL
+			//var _id = obj_world.lake_pos[_world][_col][_line]
+			//obj_world.lake_state[_id] = true;
 			
 			//Encontra o outro mundo
 			var _other_world = (_world == WORLD.CLARO) ? WORLD.ESCURO : WORLD.CLARO
@@ -145,6 +159,7 @@ function handle_enter(_entity, _world, _col, _line)
 			//SWITCH
 			
 	        obj_world.switch_state[_group] = !obj_world.switch_state[_group];
+			obj_world.rebuild = true
 		break;
 		default:
 		break;
@@ -195,7 +210,7 @@ function handle_exit(_entity, _world, _col, _line)
 					obj_world.world[_id_w][_id_c][_id_l] = TILE.HOLE;
 				}
 		    }
-		
+			obj_world.rebuild = true
 		break;
 		default:
 		break;
@@ -205,6 +220,7 @@ function handle_exit(_entity, _world, _col, _line)
 ///Lida com tiles especiais a todo momento
 function handle_always()
 {
+	var _needs_rebuild = false;
 	// Desativa todos botões
 	for (var i = 0; i < array_length(obj_world.button_state); i++)
     {
@@ -243,20 +259,23 @@ function handle_always()
 			
 			//Pega tile que a entidade está (active tile)
             var _tile = get_tile(_pos.col, _pos.line, w);
-            
+			
 			//Define comportamento de acordo com tile - MUNDO ATIVO
 			switch (_tile)
 			{
 				case TILE.BUTTON:
-					
 					//Pega ID do botão
 					var _id = obj_world.button_pos[w][_pos.col][_pos.line];
+					
+					
 	                if (_id != -1)
 	                {
+						
 						//Ativa botão
 	                    obj_world.button_state[_id] = true;
+						
+						obj_world.rebuild = true;
 	                }
-				
 				break;
 				default:
 				break;
@@ -270,10 +289,12 @@ function handle_always()
 			switch (_tile2)
 			{
 				case TILE.LAKE_EMPTY:
-					
-					if(_entity.type == ENTITY.PLAYER){ break; }
-					obj_world.world[_other_world][_pos.col][_pos.line] = TILE.LAKE_FULL
-				
+					if(_tile != TILE.LAKE_EMPTY)
+					{
+						if(_entity.type != ENTITY.BOX){ break; }
+						obj_world.world[_other_world][_pos.col][_pos.line] = TILE.LAKE_FULL
+						_needs_rebuild = true;
+					}
 				break;
 				default:
 				break;
@@ -326,10 +347,31 @@ function handle_always()
 			case undefined:
 			break;
 		}
-		
-		
 	}
 	
+	for (var i = 0; i < array_length(obj_world.button_state); i++)
+	{
+		//show_message(string(obj_world.button_state[i]) + " - " + string(obj_world.button_last_state[i]))
+		if (obj_world.button_state[i] != obj_world.button_last_state[i])
+		{
+			_needs_rebuild = true;
+			obj_world.button_last_state[i] = obj_world.button_state[i]
+		}
+	}
+	
+	for (var i = 0; i < array_length(obj_world.gate_state); i++)
+	{
+		if (obj_world.gate_state[i] != obj_world.gate_last_state[i])
+		{
+			_needs_rebuild = true;
+			obj_world.gate_last_state[i] = gate_state[i]
+		}
+	}
+	
+	if (_needs_rebuild)
+	{
+		obj_world.rebuild = true
+	}
 }
 
 function array_logic(_array, _mode)

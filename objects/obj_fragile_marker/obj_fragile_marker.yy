@@ -32,7 +32,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"spr_fragile",
+    "path":"sprites/spr_fragile/spr_fragile.yy",
+  },
   "spriteMaskId":null,
   "visible":true,
 }
