@@ -41,11 +41,15 @@ if (keyboard_check_pressed(global.controles[CONTROLES.SPACE]) && !block_dimensio
 	
 	var _block = tile_blocks_movement(_player_pos.col, _player_pos.line, _other_world, _player)
 	
+	if (_block || (_e != undefined && _e.is_solid)) { audio_stop_sound(snd_wrong); audio_play_sound(snd_wrong, 1, false) }
 	//Se não tiver nada sólido
 	if (!_block && (_e == undefined || !_e.is_solid))
 	{
 		//Troca de mundo
 		active_world = _other_world;
+		
+		audio_stop_sound(snd_change)
+		audio_play_sound(snd_change, 1, false)
 		
 		for (var i = 0; i < array_length(entities); i++)
 		{
@@ -55,6 +59,8 @@ if (keyboard_check_pressed(global.controles[CONTROLES.SPACE]) && !block_dimensio
 	        var _pos = _ent.position[active_world];
 	        _ent.x_vis = ((1 - _pos.col) * global.grid) + (global.grid * (global.room_columns-1.5));
 	        _ent.y_vis = (_pos.line * global.grid) + global.grid / 2;
+			
+			
 	    }
 		
 		handle_enter(_player, active_world, _player_pos.col, _player_pos.line)
@@ -157,7 +163,8 @@ for (var i = 0; i < array_length(entities); i++) {
 					
 					_e.z_speed = 0;
 					obj_world.rebuild = true
-					
+					audio_stop_sound(snd_splash)
+					audio_play_sound(snd_splash, 1, false)
 				}
 			}
 		}

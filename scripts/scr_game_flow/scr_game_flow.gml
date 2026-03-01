@@ -3,6 +3,7 @@
 ///@arg {Real} _world Mundo a ser utilizado
 function check_win(_next_room, _world)
 {
+	
 	//Pega posição do player
 	var _player = find_entity(ENTITY.PLAYER)
 	var _pos = _player.position[_world]
@@ -13,8 +14,10 @@ function check_win(_next_room, _world)
 	//Se for FLAG
 	if (_e != undefined && _e.type == ENTITY.FLAG)
 	{
-		//Ganha no tigrinho
-		room_goto(obj_world.next_room)
+		audio_stop_sound(snd_win)
+		audio_play_sound(snd_win, 1, false)
+		
+		obj_world.alarm[0] = 30
 	}
 }
 

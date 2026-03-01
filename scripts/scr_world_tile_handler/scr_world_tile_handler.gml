@@ -160,6 +160,8 @@ function handle_enter(_entity, _world, _col, _line)
 			
 	        obj_world.switch_state[_group] = !obj_world.switch_state[_group];
 			obj_world.rebuild = true
+			audio_stop_sound(snd_splash)
+			audio_play_sound(snd_splash, 1, false)
 		break;
 		default:
 		break;
@@ -196,6 +198,8 @@ function handle_exit(_entity, _world, _col, _line)
 			//Se zerar durabilidade
 			if (obj_world.fragile_state[_id] <= 0)
 		    {	
+				audio_stop_sound(snd_splash)
+				audio_play_sound(snd_splash, 1, false)
 				var _root = obj_world.fragile_id[_id]
 				
 				//Encontra todos tiles com o ID

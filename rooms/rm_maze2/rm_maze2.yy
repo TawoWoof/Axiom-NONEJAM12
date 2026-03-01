@@ -21,9 +21,9 @@
   "isDnd":false,
   "layers":[
     {"$GMRTileLayer":"","%Name":"Tiles","depth":0,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Tiles","properties":[],"resourceType":"GMRTileLayer","resourceVersion":"2.0","tiles":{"SerialiseHeight":9,"SerialiseWidth":20,"TileCompressedData":[
-          -4,1,-7,3,3,1,3,1,-11,3,-5,1,6,3,1,3,1,3,1,-3,3,1,1,-5,3,1,2,-5,3,1,1,-3,2,1,1,-3,3,1,1,-3,3,-5,1,-3,
-          3,3,1,3,1,-3,3,3,1,3,1,-5,3,3,2,3,2,-3,3,1,1,-3,3,6,1,3,1,3,1,3,-9,1,2,3,1,-7,3,1,1,-7,3,1,2,-7,3,5,
-          1,3,1,3,3,-6,1,2,3,2,-7,3,3,1,3,1,-9,3,1,2,-9,3,3,1,3,3,
+          -4,1,-6,3,-4,1,-11,3,-5,1,6,3,1,3,1,3,1,-3,3,1,1,-5,3,1,2,-5,3,1,1,-3,2,1,1,-3,3,1,1,-3,3,-5,1,-3,3,
+          3,1,3,1,-3,3,3,1,3,1,-5,3,3,2,3,2,-3,3,1,1,-3,3,6,1,3,1,3,1,3,-9,1,2,3,1,-7,3,1,1,-7,3,1,2,-7,3,5,1,
+          3,1,3,3,-6,1,2,3,2,-7,3,3,1,3,1,-9,3,1,2,-9,3,3,1,3,3,
         ],"TileDataFormat":1,},"tilesetId":{"name":"tile_wordl","path":"tilesets/tile_wordl/tile_wordl.yy",},"userdefinedDepth":false,"visible":true,"x":0,"y":0,},
     {"$GMRInstanceLayer":"","%Name":"Entity","depth":100,"effectEnabled":true,"effectType":null,"gridX":16,"gridY":16,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[
         {"$GMRInstance":"v4","%Name":"inst_131DAA93_3_1","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_131DAA93_3_1","objectId":{"name":"obj_player","path":"objects/obj_player/obj_player.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":0.0,"y":0.0,},

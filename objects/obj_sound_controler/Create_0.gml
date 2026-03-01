@@ -1,0 +1,1 @@
+main = audio_play_sound(snd_main, 100, true);
