@@ -39,6 +39,8 @@ button_pos = marker_array();
 button_state = [];
 button_last_state = [];
 button_id = [];
+button_mode = [];
+button_group = [];
 
 #endregion
 

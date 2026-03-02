@@ -73,9 +73,17 @@ function tile_from_marker(_marker, _tile_type, _position_array, _state_array, _i
 		
 		if(!is_undefined(_last_state))
 		{
-			if(array_length(_last_state) <= link_id)
+			if(is_undefined(_group_array))
 			{
-				_last_state[link_id] = false;
+				if(array_length(_last_state) <= link_id)
+				{
+					_last_state[link_id] = false;
+				}
+			}else{
+				if(array_length(_last_state) <= group)
+				{
+					_last_state[group] = false;
+				}	
 			}
 		}
 		
@@ -97,7 +105,7 @@ function load_special_tiles()
 	tile_from_marker(obj_switch_marker, TILE.SWITCH, obj_world.switch_pos, obj_world.switch_state, obj_world.switch_id, obj_world.switch_mode, obj_world.switch_group)
 	
 	//Button
-	tile_from_marker(obj_button_marker, TILE.BUTTON, obj_world.button_pos, obj_world.button_state, obj_world.button_id, undefined, undefined, obj_world.button_last_state)
+	tile_from_marker(obj_button_marker, TILE.BUTTON, obj_world.button_pos, obj_world.button_state, obj_world.button_id, obj_world.button_mode, obj_world.button_group, obj_world.button_last_state)
 }
 
 
@@ -328,8 +336,25 @@ function handle_always()
 		}
 		
 		//RESOLVE O RESTO
-		var _input_button = safe_array(obj_world.button_state, i);
+		//var _input_button = safe_array(obj_world.button_state, i);
 		
+		var _input_button = false;
+		var _bt_id =  safe_array(obj_world.button_group, i)
+		var _bt_states = []
+		
+		//RESOLVE SWITCH
+		if(_bt_id != undefined)
+		{
+			for (var j = 0; j < array_length(_bt_id); j++)
+			{
+				var _id = _bt_id[j]
+				var _estado =  safe_array(obj_world.button_state, _id)
+			
+				array_push(_bt_states, _estado)
+			}
+			_input_button = array_logic(_bt_states, safe_array(obj_world.button_mode, i))			
+		}
+		show_message(_bt_id)
 		_input_button = (is_undefined(_input_button)) ? return_logic(obj_world.gate_mode[i]) : _input_button
 		_input_switch = (is_undefined(_input_switch)) ? return_logic(obj_world.gate_mode[i]) : _input_switch
 	

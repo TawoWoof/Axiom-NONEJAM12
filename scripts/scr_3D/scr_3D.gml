@@ -338,7 +338,7 @@ function read_animated_tiles(_world, _buffer)
 				break;
 				case TILE.BUTTON:
 					var _button_pos = obj_world.button_pos[_world][c][l]
-					var _button_id = obj_world.gate_state[_button_pos]
+					var _button_id = obj_world.button_state[_button_pos]
 					
 					_model = _buffer[MODEL.BUTTON]
 					_info = set_info(_model, _default_x, _default_y, 0 - (_button_id - 0.1), 0, 0, _default_rot)
