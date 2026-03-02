@@ -123,6 +123,7 @@
     {"id":{"name":"rm_dimension2","path":"rooms/rm_dimension2/rm_dimension2.yy",},},
     {"id":{"name":"rm_dimension3","path":"rooms/rm_dimension3/rm_dimension3.yy",},},
     {"id":{"name":"rm_dimension4","path":"rooms/rm_dimension4/rm_dimension4.yy",},},
+    {"id":{"name":"rm_duplicate","path":"rooms/rm_duplicate/rm_duplicate.yy",},},
     {"id":{"name":"rm_fim","path":"rooms/rm_fim/rm_fim.yy",},},
     {"id":{"name":"rm_maze1","path":"rooms/rm_maze1/rm_maze1.yy",},},
     {"id":{"name":"rm_maze2","path":"rooms/rm_maze2/rm_maze2.yy",},},
@@ -191,6 +192,7 @@
     {"roomId":{"name":"rm_box4","path":"rooms/rm_box4/rm_box4.yy",},},
     {"roomId":{"name":"rm_maze2","path":"rooms/rm_maze2/rm_maze2.yy",},},
     {"roomId":{"name":"rm_fim","path":"rooms/rm_fim/rm_fim.yy",},},
+    {"roomId":{"name":"rm_duplicate","path":"rooms/rm_duplicate/rm_duplicate.yy",},},
   ],
   "templateType":"game",
   "TextureGroups":[
