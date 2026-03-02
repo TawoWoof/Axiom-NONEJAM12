@@ -13,7 +13,7 @@ text_tip =
 	"Use " + _a + " e " + _b + " para se movimentar",
 	"Use " + _c + " para trocar de mundo",
 	"Use " + _d + " para reiniciar a fase",
-	"Pressione " +_e + " para poder rotacionar a câmera com os botões de movimento",
+	"Pressione " +_e + " para poder rotacionar \n a câmera com os botões de movimento",
 	"Use " + _f + " e " + _g + " para alterar o ângulo de visão",
 	"Use " + _h + " e " + _i + " para mudar a distância da câmera"
 ]

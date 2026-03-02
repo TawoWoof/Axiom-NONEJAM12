@@ -354,7 +354,7 @@ function handle_always()
 			}
 			_input_button = array_logic(_bt_states, safe_array(obj_world.button_mode, i))			
 		}
-		show_message(_bt_id)
+		
 		_input_button = (is_undefined(_input_button)) ? return_logic(obj_world.gate_mode[i]) : _input_button
 		_input_switch = (is_undefined(_input_switch)) ? return_logic(obj_world.gate_mode[i]) : _input_switch
 	
